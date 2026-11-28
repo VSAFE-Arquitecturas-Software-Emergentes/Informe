@@ -798,48 +798,49 @@ La arquitectura de VSafe se basa en microservicios, de acuerdo con el requisito 
 Attribute-Driven Design permite orientar la arquitectura a partir de requisitos funcionales, atributos de calidad y restricciones. En VSafe, este enfoque se utiliza para determinar cómo obtener alternativas de recorrido, estimar su riesgo, procesar reportes y comunicar cambios relevantes sin comprometer la privacidad de los usuarios.
 
 El Quality Attribute Workshop sirve como referencia para identificar, priorizar y refinar escenarios. Posteriormente, las iteraciones de diseño permiten evaluar tácticas y patrones capaces de responder a esos escenarios. [Wojcik et al., 2006](https://www.sei.cmu.edu/library/attribute-driven-design-add-version-20/); [Barbacci et al., 2003](https://www.sei.cmu.edu/library/quality-attribute-workshops-qaws-third-edition/).
-
 ### 4.1.1. Design Purpose
 
 El propósito del diseño arquitectónico de VSafe es establecer una estructura que permita ofrecer alternativas de desplazamiento con información comprensible, oportuna y consistente sobre duración, distancia y riesgo estimado.
 
-La problemática identificada en los capítulos anteriores requiere integrar información que suele encontrarse distribuida entre herramientas cartográficas, datos de incidentes y experiencias de los propios usuarios. Por ello, la arquitectura debe facilitar la integración de estas fuentes y permitir que sus limitaciones sean visibles durante la comparación de rutas.
+La solución integra servicios cartográficos, datos de incidentes y reportes comunitarios. La arquitectura debe facilitar su integración, comunicar las limitaciones de los datos y permitir cambios de proveedores, reglas y modelos.
 
 El diseño se orienta a los siguientes objetivos:
 
-1. Permitir la consulta y comparación de alternativas de recorrido.
+1. Permitir la consulta y comparación de recorridos peatonales.
 2. Separar el cálculo cartográfico de la estimación de riesgo.
-3. Procesar reportes comunitarios mediante reglas de consistencia, duplicidad y vigencia.
+3. Validar reportes comunitarios considerando consistencia, duplicidad y vigencia.
 4. Informar incidentes pertinentes durante un recorrido activo.
-5. Mantener una respuesta controlada ante fallos de servicios externos.
-6. Proteger los datos de ubicación y limitar su almacenamiento.
-7. Facilitar cambios de proveedores, reglas y modelos sin afectar innecesariamente toda la solución.
+5. Controlar los fallos de servicios externos y proteger los datos de ubicación.
 
 Estos objetivos se relacionan con las metas del capítulo III:
 
-| Objetivo de negocio | Relación con el diseño arquitectónico |
+| Objetivo de negocio | Relación con el diseño |
 |---|---|
-| **G01:** alcanzar 300 usuarios activos mensuales al finalizar los primeros tres meses del piloto. | Requiere una experiencia accesible y una plataforma operativa para consultar recorridos. |
-| **G02:** conseguir que al menos el 60 % de las consultas válidas termine en la selección de una ruta durante las primeras ocho semanas. | Requiere alternativas comparables, respuestas oportunas y una presentación clara del riesgo y su incertidumbre. |
-| **G03:** obtener 100 reportes comunitarios procesables durante los primeros tres meses. | Requiere recepción confiable, validación y seguimiento de los reportes. |
-| **G04:** alcanzar una tasa de retorno mensual del 30 % al cierre del tercer mes. | Requiere alertas pertinentes, reutilización de recorridos y confianza en el tratamiento de la información. |
+| **G01:** alcanzar 300 usuarios activos mensuales al finalizar los primeros tres meses del piloto. | Ofrecer una plataforma accesible y operativa para consultar recorridos. |
+| **G02:** conseguir que al menos el 60 % de las consultas válidas termine en la selección de una ruta durante las primeras ocho semanas. | Presentar alternativas comparables e informar el riesgo estimado y sus limitaciones. |
+| **G03:** obtener 100 reportes comunitarios procesables durante los primeros tres meses. | Facilitar su recepción, validación y seguimiento. |
+| **G04:** alcanzar una tasa de retorno mensual del 30 % al cierre del tercer mes. | Ofrecer alertas pertinentes y un tratamiento confiable de la información. |
 
-Para concretar el diseño se propone el siguiente alcance inicial:
+El alcance inicial comprende una Landing Page, una aplicación web adaptable a dispositivos móviles, un API Gateway y cuatro microservicios de negocio con despliegue independiente y base de datos por servicio. El piloto se centra en recorridos peatonales en San Juan de Miraflores, evaluando por separado la cobertura cartográfica y la disponibilidad de datos para estimar riesgo.
 
-| Aspecto | Alcance propuesto |
+El MVP contempla acceso mediante sesión anónima, historial local optativo y alertas durante un recorrido activo mientras la aplicación permanezca visible y conectada. Como referencia técnica, se evaluarán 50 sesiones simultáneas, 5 consultas de rutas por segundo y 100 000 incidentes de prueba. Estos valores son hipótesis de capacidad, no representan demanda observada ni la cantidad de datos reales disponibles para entrenamiento.
+
+#### Uso propuesto de n8n y justificación
+
+Se propone utilizar **n8n para coordinar la incorporación y el control de calidad de datos históricos de incidentes de San Juan de Miraflores**. El flujo comenzaría con la recepción de un nuevo archivo e incluiría la normalización de campos, detección de duplicados, separación de registros inconsistentes y envío de los datos preparados a una API autenticada de VSafe. Finalmente, generaría un resumen de resultados y errores.
+
+Su uso permitiría reducir tareas manuales, integrar distintos formatos y mantener trazabilidad de las actualizaciones. La validación definitiva y el almacenamiento corresponderían al servicio responsable de VSafe. La ejecución sería manual o programada según la disponibilidad de cada fuente, y los registros históricos no se convertirían automáticamente en alertas vigentes.
+
+**n8n se presenta como una propuesta de diseño; su implementación no forma parte del alcance del trabajo final.**
+
+#### Papel de las tecnologías emergentes
+
+| Tecnología | Papel y justificación en VSafe |
 |---|---|
-| Productos digitales | Landing Page, aplicación web adaptable a dispositivos móviles, API Gateway y cuatro microservicios de negocio. |
-| Estilo arquitectónico | Microservicios con despliegue independiente, base de datos por servicio y comunicación mediante HTTP y eventos. |
-| Segmentos principales | Estudiantes universitarios y trabajadores urbanos. |
-| Cobertura inicial | Zonas de Lima Metropolitana habilitadas mediante configuración. La cobertura cartográfica y la cobertura de datos de riesgo se evaluarán por separado. |
-| Modalidad de desplazamiento | Recorridos peatonales. La incorporación de transporte público o navegación vehicular requerirá ampliar los requisitos. |
-| Alertas | Disponibles durante un recorrido activo, mientras la aplicación esté visible y conectada. |
-| Acceso | Sesión anónima asociada al navegador, sin registro obligatorio en el MVP. |
-| Historial | Almacenamiento local y optativo en el navegador. |
-| Estimación de riesgo | Modelo de aprendizaje automático versionado, sujeto a disponibilidad de datos y validación. |
-| Capacidad de referencia | Pruebas con 50 sesiones simultáneas, 5 consultas de rutas por segundo y 100 000 incidentes de prueba. |
+| **Inteligencia artificial** | Analizar los incidentes disponibles para generar un indicador de riesgo estimado que complemente el tiempo y la distancia al comparar recorridos. El modelo se mantendrá versionado y su utilización dependerá de la calidad de los datos y de su validación. Sus resultados no garantizan seguridad. |
+| **Blockchain** | Registrar huellas digitales de evidencias seleccionadas del procesamiento de reportes para verificar su integridad posteriormente. Los datos personales y las ubicaciones individuales permanecerán fuera de la cadena. Este mecanismo no demuestra la veracidad del reporte original. |
 
-Los valores de capacidad son hipótesis técnicas para evaluar la solución. No representan demanda observada ni se deducen directamente de la cantidad de usuarios activos mensuales.
+Estas responsabilidades se mantienen separadas del cálculo cartográfico para facilitar su evolución y controlar el impacto de sus fallos. La documentación y las evidencias del proyecto distinguirán las funciones propuestas de las efectivamente implementadas.
 
 ### 4.1.2. Attribute-Driven Design Inputs
 
