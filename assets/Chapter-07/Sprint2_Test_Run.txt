@@ -1,0 +1,133 @@
+VSafe | Sprint 2 | Registro de ejecución TF1
+Fecha de ejecución: 2026-12-01 (America/Lima)
+Entorno: Windows, Node.js 24.11.1, npm 11.6.2 y pnpm 10.20.0.
+Dependencias instaladas con npm ci a partir del package-lock.json de cada repositorio.
+La salida de consola omite la ruta de la copia temporal.
+
+WebApp @ 2c595904d02409a455ffff22fe91572b0ec35b3f
+> pnpm run test
+Código de salida: 0
+
+> @vsafe/web@0.1.0 test [WebApp]
+> node --import tsx --test tests/domain.test.ts
+
+✔ history discards expired entries and caps at 20 (1.6028ms)
+✔ GPS projection identifies remaining segment and distance (0.233ms)
+✔ domain and application do not import concrete adapters or Vue (5.144ms)
+ℹ tests 3
+ℹ suites 0
+ℹ pass 3
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 193.8352
+
+WebApp @ 2c595904d02409a455ffff22fe91572b0ec35b3f
+> pnpm run build
+Código de salida: 0
+
+> @vsafe/web@0.1.0 build [WebApp]
+> vue-tsc --noEmit && vite build
+
+vite v7.3.8 building client environment for production...
+transforming...
+✓ 226 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                                                          0.61 kB │ gzip:  0.37 kB
+dist/assets/work-sans-vietnamese-wght-normal-BKsN3ITN.woff2             11.80 kB
+dist/assets/outfit-latin-ext-wght-normal-DdQaqQDo.woff2                 14.81 kB
+dist/assets/outfit-latin-wght-normal-Bc-8i84L.woff2                     32.29 kB
+dist/assets/work-sans-latin-ext-wght-normal-B5dZ8C4S.woff2              35.72 kB
+dist/assets/work-sans-latin-wght-normal-Bl-S9Xys.woff2                  50.32 kB
+dist/assets/MapCanvas-CIGW-MKW.css                                      15.61 kB │ gzip:  6.46 kB
+dist/assets/index-DPh5KBba.css                                          22.41 kB │ gzip:  5.69 kB
+dist/assets/HistoryPage-qnupeAGn.js                                      1.77 kB │ gzip:  0.88 kB
+dist/assets/useJourney-eFMgtoI2.js                                       2.98 kB │ gzip:  1.39 kB
+dist/assets/container-BBeY_fUC.js                                        4.40 kB │ gzip:  1.33 kB
+dist/assets/PreferencesPage-DtqKWzAM.js                                  8.97 kB │ gzip:  2.45 kB
+dist/assets/PlanningPage-BG7B8dyp.js                                    10.87 kB │ gzip:  3.95 kB
+dist/assets/ReportsPage-D19D1jLu.js                                     40.17 kB │ gzip: 11.71 kB
+dist/assets/index-CYzWPNBb.js                                           69.18 kB │ gzip: 13.30 kB
+dist/assets/MapCanvas.vue_vue_type_script_setup_true_lang-BH-4CkWD.js  234.91 kB │ gzip: 64.86 kB
+dist/assets/index-CIxdyNBH.js                                          339.41 kB │ gzip: 98.50 kB
+✓ built in 1.65s
+
+Microservices @ fe60f4708777221354bc54123fdec0ce3b022251
+> npm test
+Código de salida: 0
+
+> vsafe@0.1.0 pretest
+> npm run build -w @vsafe/contracts && npm run build -w @vsafe/platform
+
+
+> @vsafe/contracts@0.1.0 build
+> tsc -p tsconfig.json
+
+
+> @vsafe/platform@0.1.0 build
+> tsc -p tsconfig.json
+
+
+> vsafe@0.1.0 test
+> node scripts/test.mjs
+
+✔ journey aggregate preserves lifecycle and version invariants (0.9625ms)
+✔ duplicate incident never publishes; expiry advances one version (0.1787ms)
+✔ comparison cannot mix model versions or give UNKNOWN a score (0.1763ms)
+✔ synthetic ONNX metadata is rejected outside explicitly enabled demo (0.4473ms)
+✔ an old route version cannot overwrite a newer selection (0.1389ms)
+✔ progress rejects stale or future samples and invalid segments (0.1201ms)
+✔ remaining geometry starts at the observed progress (0.5803ms)
+✔ missing reports never mean low risk (0.0818ms)
+✔ stale projection and unvalidated model abstain (0.1097ms)
+✔ alert requires metric proximity, fresh progress and an active lease (0.1824ms)
+✔ observation rejects future and old times; retention starts at observation (0.1164ms)
+✔ approximate reporting coordinates removes excess precision (0.0919ms)
+✔ gateway cannot proxy internal endpoints (0.2425ms)
+✔ canonical commitments survive JSONB key order and detect changes (0.2896ms)
+✔ domain and application do not import concrete adapters or UI frameworks (8.1002ms)
+ℹ tests 15
+ℹ suites 0
+ℹ pass 15
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 2420.7686
+
+Microservices @ fe60f4708777221354bc54123fdec0ce3b022251
+> npm run build
+Código de salida: 0
+
+> vsafe@0.1.0 build
+> node scripts/workspaces.mjs build
+
+
+> @vsafe/contracts@0.1.0 build
+> tsc -p tsconfig.json
+
+
+> @vsafe/platform@0.1.0 build
+> tsc -p tsconfig.json
+
+
+> @vsafe/gateway@0.1.0 build
+> tsc -p tsconfig.json
+
+
+> @vsafe/route-planning@0.1.0 build
+> tsc -p tsconfig.json
+
+
+> @vsafe/incident-reporting@0.1.0 build
+> tsc -p tsconfig.json
+
+
+> @vsafe/risk-assessment@0.1.0 build
+> tsc -p tsconfig.json
+
+
+> @vsafe/journey-alerts@0.1.0 build
+> tsc -p tsconfig.json

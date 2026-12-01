@@ -179,6 +179,11 @@ En el siguiente cuadro se describe las acciones realizadas y enunciados de concl
       - [7.2.1.6. Services Documentation Evidence for Sprint Review](#7216-services-documentation-evidence-for-sprint-review)
       - [7.2.1.7. Software Deployment Evidence for Sprint Review](#7217-software-deployment-evidence-for-sprint-review)
       - [7.2.1.8. Team Collaboration Insights during Sprint](#7218-team-collaboration-insights-during-sprint)
+    - [7.2.2. Sprint 2](#722-sprint-2)
+      - [7.2.2.1. Sprint Planning 2](#7221-sprint-planning-2)
+      - [7.2.2.2. Sprint Backlog 2](#7222-sprint-backlog-2)
+      - [7.2.2.3. Development Evidence for Sprint Review](#7223-development-evidence-for-sprint-review)
+      - [7.2.2.4. Testing Suite Evidence for Sprint Review](#7224-testing-suite-evidence-for-sprint-review)
 - [Conclusiones](#conclusiones)
 - [Referencias Bibliográficas](#referencias-bibliográficas)
 - [Anexos](#anexos)
@@ -4024,6 +4029,102 @@ El corte utiliza los commits alcanzables desde `main` de cada producto y `Master
 | `Mayrzon02` — [3f67521](https://github.com/VSAFE-Arquitecturas-Software-Emergentes/Informe/commit/3f67521805493fdd79fa1bf1d24474c138ec8e21), [c431deb](https://github.com/VSAFE-Arquitecturas-Software-Emergentes/Informe/commit/c431debefe978b9dbd39c36472dfa3dad2a3807e) y [d24f692](https://github.com/VSAFE-Arquitecturas-Software-Emergentes/Informe/commit/d24f6929d8b0ee2a632c99e9523e8d4c322d3366) | Documentación de evidencias de desarrollo, pruebas y ejecución de la landing. |
 | `Carbocnito5443` — [450d6ef](https://github.com/VSAFE-Arquitecturas-Software-Emergentes/Informe/commit/450d6ef38877dd8b98f6e948fab89d346dd86869) y [9d9c931](https://github.com/VSAFE-Arquitecturas-Software-Emergentes/Informe/commit/9d9c93101e49f190c1967bf037817dfe12ba7498) | Ajustes de las secciones de evidencias previos a la integración. |
 | `Oscar` — [40fba04](https://github.com/VSAFE-Arquitecturas-Software-Emergentes/Informe/commit/40fba04a05d7ee499dc5c6ab7b96ba5d700e266b) | Integración de Chapter-07 en Master conservando capítulos anteriores, conclusiones y referencias. |
+
+### 7.2.2. Sprint 2
+
+El Sprint 2 consolida para el TF1 la revisión de dos flujos del MVP de VSafe. El primero abarca la búsqueda y comparación de rutas hasta el inicio de un recorrido. El segundo abarca el registro de un incidente y la consulta de su estado. La revisión toma como base el incremento documentado en el Sprint 1 y comprueba cómo se relacionan la WebApp, el API Gateway y los servicios de dominio.
+
+#### 7.2.2.1. Sprint Planning 2
+
+| Campo | Detalle |
+|---|---|
+| Sprint | Sprint 2 · TF1 |
+| Preparado por | Renzo Sebastián Uribe Livia. |
+| Insumos | Product Backlog del capítulo III, diseños del capítulo VI, evidencia del Sprint 1 y ramas `main` de WebApp y Microservices. |
+| Sprint 1 Review Summary | La revisión anterior documentó la landing bilingüe, el acceso a la aplicación y la disponibilidad del MVP. La suite de WebApp se verificó parcialmente y quedaron pendientes la ejecución integrada y la aceptación de varios escenarios. |
+| Sprint 2 Goal | Revisar que un usuario pueda indicar origen y destino, comparar alternativas con una estimación de riesgo o un resultado incierto, iniciar un recorrido y registrar un incidente cuyo estado pueda consultar. |
+| Esfuerzo de referencia | 71 Story Points del Product Backlog para las 13 historias del alcance. Corresponden a la estimación original de las historias. |
+| Fechas, asistencia y velocidad | Pendientes de confirmación mediante el acta del Sprint 2 y el registro de aceptación de historias. |
+
+| ID | Historia del Product Backlog | Resultado esperado para la revisión | SP |
+|---|---|---|---:|
+| US04 | Definir origen y destino | Solicitar rutas con dos puntos válidos e identificar entradas faltantes o inválidas. | 5 |
+| US05 | Utilizar la ubicación actual | Usar la posición autorizada como origen y mantener disponible el ingreso manual. | 3 |
+| TS01 | Consultar información geoespacial | Obtener geometrías y métricas de rutas con un proveedor configurado y gestionar su indisponibilidad. | 8 |
+| US06 | Visualizar rutas alternativas | Mostrar las alternativas disponibles e informar cuando solo exista un recorrido válido. | 5 |
+| TS02 | Estimar el riesgo de una ruta | Entregar la estimación con datos de vigencia o devolver `UNKNOWN` ante evidencia insuficiente. | 13 |
+| US07 | Comparar tiempo, distancia y riesgo | Presentar las tres métricas bajo criterios comunes e indicar cuándo el riesgo es incierto. | 5 |
+| US08 | Seleccionar una ruta | Iniciar el recorrido con la alternativa elegida y solicitar una selección vigente si la anterior dejó de estar disponible. | 3 |
+| US13 | Registrar un incidente | Revisar y enviar el reporte e identificar datos requeridos faltantes. | 5 |
+| US14 | Clasificar el incidente | Asociar una categoría al reporte y permitir una descripción complementaria cuando corresponda. | 3 |
+| US15 | Confirmar la ubicación del reporte | Confirmar o corregir el punto antes de enviar el incidente. | 3 |
+| TS03 | Procesar la confiabilidad de reportes | Identificar duplicados y retirar los incidentes que hayan expirado. | 8 |
+| US16 | Conocer el estado del reporte | Consultar los aportes de la sesión y el estado actualizado de cada reporte. | 5 |
+| TS04 | Proteger datos de ubicación | Respetar la autorización, permitir el ingreso manual y limitar la precisión de la ubicación pública del incidente. | 5 |
+| **Total** | | | **71** |
+
+La revisión comienza con el contrato de búsqueda y la respuesta de riesgo, continúa con la selección de ruta y la gestión de reportes, y termina con la comprobación integrada. Las alertas, el recálculo, los incidentes cercanos en el mapa y el historial (US09–US12) sirven como contexto del MVP. La aceptación se registrará por escenario del capítulo III con el commit, el entorno y el resultado. Se utilizarán datos sintéticos para mostrar el flujo demo.
+
+#### 7.2.2.2. Sprint Backlog 2
+
+El backlog identifica las tareas, sus dependencias y el estado que se puede respaldar al corte de TF1. Los responsables indicados son propuestas para la revisión. La autoría de código se registra en la sección 7.2.2.3.
+
+| Historia | Tarea | Trabajo y criterio de cierre | Depende de | Responsable propuesto | Estado al corte |
+|---|---|---|---|---|---|
+| US04, US05, TS04 | WI19 · Origen y destino | Revisar entrada por mapa y coordenadas, permiso de geolocalización y alternativa manual. Verificar entradas inválidas y permiso denegado. | — | Gianfranco | Implementado; aceptación pendiente. |
+| TS01 | WI20 · Búsqueda geoespacial | Revisar `POST /api/v1/routes/search`, geometrías de respuesta y comportamiento ante indisponibilidad del proveedor. | — | Oscar | Integración demo registrada; proveedor real pendiente de prueba. |
+| US06 | WI21 · Alternativas visibles | Verificar la presentación de varias alternativas y el mensaje cuando exista una sola ruta. | WI19, WI20 | Gianfranco | Comparación implementada; aceptación pendiente. |
+| TS02 | WI22 · Evaluación de riesgo | Comprobar vigencia, cobertura y retorno de `UNKNOWN` cuando falte evidencia suficiente. | WI20 | Oscar | Dominio verificado; integración demo registrada. |
+| US07 | WI23 · Comparación de rutas | Comprobar que las tarjetas muestran duración, distancia y riesgo, incluida la incertidumbre. | WI21, WI22 | Gianfranco | Implementado; aceptación pendiente. |
+| US08 | WI24 · Inicio de recorrido | Comprobar que la selección crea el recorrido activo y que las versiones obsoletas reciben una respuesta controlada. | WI23 | Oscar | Dominio verificado; integración demo registrada. |
+| US13, US14 | WI25 · Formulario y revisión | Comprobar categoría, descripción, datos requeridos y persistencia de entradas cuando se cancela la revisión. | — | Gianfranco | Implementado; aceptación pendiente. |
+| US15, TS04 | WI26 · Ubicación del incidente | Confirmar el punto desde el mapa o por coordenadas y comprobar que el servicio reduce la precisión del dato publicado. | WI25 | Oscar | Aproximación verificada en dominio; aceptación pendiente. |
+| TS03 | WI27 · Procesamiento de reportes | Verificar detección de duplicados y transición al estado expirado. | WI25, WI26 | Oscar | Dominio verificado; integración de duplicados registrada. |
+| US16 | WI28 · Estado del reporte | Verificar la consulta de aportes de la sesión, su estado y el acceso a la comprobación de integridad cuando corresponda. | WI27 | Stephano | Implementado; aceptación pendiente. |
+| Transversal | WI29 · Pruebas de dominio | Ejecutar las suites de WebApp y Microservices y registrar los resultados por commit. | WI19–WI28 | Renzo | 18 pruebas aprobadas en TF1. |
+| Transversal | WI30 · Aceptación en navegador | Ejecutar los escenarios de Playwright en una instancia aislada del MVP con datos de prueba. | WI19–WI28 | Stephano | Cuatro escenarios disponibles; ejecución de TF1 pendiente. |
+| Transversal | WI31 · Trazabilidad del incremento | Vincular las historias y tareas con el código, las pruebas ejecutadas y las verificaciones pendientes. | WI19–WI30 | Renzo | Documentado en 7.2.2.3 y 7.2.2.4. |
+
+#### 7.2.2.3. Development Evidence for Sprint Review
+
+Los commits de `main` consultados son los mismos que sustentaron la revisión del Sprint 1. Ambos datan del 12 de noviembre de 2026 y registran a Oscar como autor. El aporte del TF1 en esta sección consiste en vincular el incremento existente con el alcance, las tareas y las verificaciones del Sprint 2. [Commit de WebApp `2c59590`](https://github.com/VSAFE-Arquitecturas-Software-Emergentes/WebApp/commit/2c595904d02409a455ffff22fe91572b0ec35b3f) · [Commit de Microservices `fe60f47`](https://github.com/VSAFE-Arquitecturas-Software-Emergentes/Microservices/commit/fe60f4708777221354bc54123fdec0ce3b022251).
+
+| Flujo y tareas | Evidencia en WebApp | Evidencia en Microservices |
+|---|---|---|
+| Búsqueda y alternativas · WI19–WI21 | La pantalla de planificación admite puntos manuales y geolocalización y muestra alternativas de recorrido. [Planning](https://github.com/VSAFE-Arquitecturas-Software-Emergentes/WebApp/tree/2c595904d02409a455ffff22fe91572b0ec35b3f/src/features/planning) | Route Planning recibe el origen y el destino y devuelve geometrías para la comparación. [Route Planning](https://github.com/VSAFE-Arquitecturas-Software-Emergentes/Microservices/tree/fe60f4708777221354bc54123fdec0ce3b022251/services/route-planning) |
+| Riesgo estimado · WI22–WI23 | Las tarjetas muestran duración, distancia y riesgo. La interfaz comunica incertidumbre y vence localmente las estimaciones caducadas. [Vista y estado de planificación](https://github.com/VSAFE-Arquitecturas-Software-Emergentes/WebApp/tree/2c595904d02409a455ffff22fe91572b0ec35b3f/src/features/planning/presentation) | Risk Assessment comprueba la evidencia disponible y se abstiene ante información insuficiente. El modelo ONNX sintético está habilitado en demo. [Risk Assessment](https://github.com/VSAFE-Arquitecturas-Software-Emergentes/Microservices/tree/fe60f4708777221354bc54123fdec0ce3b022251/services/risk-assessment) |
+| Recorrido activo · WI24 | La WebApp inicia y cierra un recorrido y proyecta el progreso autorizado sobre su geometría. [Journeys](https://github.com/VSAFE-Arquitecturas-Software-Emergentes/WebApp/tree/2c595904d02409a455ffff22fe91572b0ec35b3f/src/features/journeys) | Route Planning conserva el estado y la versión del recorrido y valida las actualizaciones de progreso. [Controlador de rutas y recorridos](https://github.com/VSAFE-Arquitecturas-Software-Emergentes/Microservices/blob/fe60f4708777221354bc54123fdec0ce3b022251/services/route-planning/src/interfaces/controller.ts) |
+| Registro, estado e integridad · WI25–WI28 | El formulario permite elegir categoría, editar la ubicación y revisar el reporte. La lista muestra el estado del aporte y permite consultar su integridad. [Reports](https://github.com/VSAFE-Arquitecturas-Software-Emergentes/WebApp/tree/2c595904d02409a455ffff22fe91572b0ec35b3f/src/features/reports) | Incident Reporting valida observaciones, aproxima coordenadas y gestiona duplicados y expiración. El contrato Solidity registra compromisos de versiones del incidente público para comprobar la integridad del registro. [Incident Reporting](https://github.com/VSAFE-Arquitecturas-Software-Emergentes/Microservices/tree/fe60f4708777221354bc54123fdec0ce3b022251/services/incident-reporting) · [IncidentAudit.sol](https://github.com/VSAFE-Arquitecturas-Software-Emergentes/Microservices/blob/fe60f4708777221354bc54123fdec0ce3b022251/packages/blockchain/contracts/IncidentAudit.sol) |
+
+#### 7.2.2.4. Testing Suite Evidence for Sprint Review
+
+##### Unit Tests
+
+Se ejecutaron las suites de dominio y de dependencias entre capas el 1 de diciembre de 2026 con Node.js `24.11.1`. Las dependencias se instalaron con los `package-lock.json` de ambos repositorios. Los resultados y la salida de compilación se conservan en el [registro de ejecución de TF1](assets/Chapter-07/Sprint2_Test_Run.txt).
+
+| Repositorio | Cobertura comprobada | Comando | Resultado |
+|---|---|---|---|
+| WebApp | Límites y caducidad del historial (US12), proyección de posición en el recorrido (US08) y separación de capas. [Suite de dominio](https://github.com/VSAFE-Arquitecturas-Software-Emergentes/WebApp/blob/2c595904d02409a455ffff22fe91572b0ec35b3f/tests/domain.test.ts) | `pnpm run test` | **3 aprobadas, 0 fallidas.** |
+| Microservices | Versiones y progreso de recorridos (US08), abstención de riesgo (US07, TS02), duplicados y expiración (TS03), precisión de reportes (TS04), integridad de compromisos y separación de capas. [Suite de dominio](https://github.com/VSAFE-Arquitecturas-Software-Emergentes/Microservices/blob/fe60f4708777221354bc54123fdec0ce3b022251/tests/domain.test.ts) | `npm test` | **15 aprobadas, 0 fallidas.** |
+
+##### Integration and Load Tests
+
+Microservices conserva dos resultados de ejecuciones anteriores fechados el **12 de noviembre de 2026, UTC**. El registro de integración contiene **14 comprobaciones aprobadas** en una demo local aislada, entre ellas búsqueda con riesgo incierto, idempotencia y cierre de recorridos, duplicados, proyección de eventos vía RabbitMQ, entrega de alertas por SSE y verificación del compromiso en Solidity. [Suite de integración](https://github.com/VSAFE-Arquitecturas-Software-Emergentes/Microservices/blob/fe60f4708777221354bc54123fdec0ce3b022251/scripts/integration.mjs) · [Resultados de integración](https://github.com/VSAFE-Arquitecturas-Software-Emergentes/Microservices/blob/fe60f4708777221354bc54123fdec0ce3b022251/docs/validation/integration.json).
+
+El registro de carga reporta **50 solicitudes exitosas de 50**, a 5 solicitudes por segundo y con un p95 de **44,12 ms**. La prueba utilizó rutas sintéticas y 18 registros de incidentes. La medición se limita a ese entorno y conjunto de datos. [Resultados de carga](https://github.com/VSAFE-Arquitecturas-Software-Emergentes/Microservices/blob/fe60f4708777221354bc54123fdec0ce3b022251/docs/validation/load.json).
+
+##### Acceptance Tests
+
+La suite de Playwright contiene cuatro escenarios para WebApp. La ejecución y el resultado de estos escenarios quedan pendientes en TF1. [Suite de navegador](https://github.com/VSAFE-Arquitecturas-Software-Emergentes/WebApp/blob/2c595904d02409a455ffff22fe91572b0ec35b3f/tests/browser/application.spec.ts).
+
+| Escenario | Cobertura prevista |
+|---|---|
+| Coordenadas manuales | Confirma que la latitud ingresada se refleja en el origen de la geometría devuelta (US04 y alternativa manual de US05). |
+| Comparación y recorrido | Activa el historial, compara tres alternativas demo, inicia y finaliza el recorrido y repite la búsqueda desde el historial (US06, US08, US12). |
+| Revisión de reporte | Comprueba que cancelar conserva la descripción, luego envía el reporte y abre la información de integridad (US13, US16). |
+| Vista móvil | Comprueba las pantallas principales a 375 px de ancho y la presentación de alternativas sin desbordamiento horizontal (US06 y verificación transversal). |
+
+El corte de TF1 registró **18 pruebas de dominio y capas aprobadas** y compilaciones exitosas de la WebApp, el gateway y los cuatro microservicios. La integración y la carga se respaldan con los registros versionados de noviembre. Queda pendiente ejecutar esas suites y Playwright para el TF1 con la WebApp, el gateway, PostgreSQL/PostGIS, RabbitMQ y Hardhat en un entorno demo aislado. La aceptación de historias requiere comprobar también los escenarios del capítulo III que las suites actuales no cubren, como la denegación del permiso de ubicación, el caso de una sola alternativa y la corrección del punto de un reporte.
 
 ## 7.3 Validation Interviews
 
