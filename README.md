@@ -4104,6 +4104,12 @@ En esta sección se presentan las evidencias de ejecución correspondientes al s
 
 <img width="1905" height="903" alt="image" src="https://github.com/user-attachments/assets/2623dff8-8084-41c9-869f-67d0dedf9b0a" />
 
+### 7.2.2.6. Services Documentation Evidence for Sprint Review
+
+En esta sección se presentan las evidencias de documentación de los servicios implementados durante el segundo Sprint de VSafe. Mediante las capturas de pantalla se muestran los recursos disponibles para la consulta de los servicios, facilitando la comprensión de sus operaciones, parámetros y mecanismos de comunicación, así como su integración con los diferentes componentes de la arquitectura de software.
+
+<img width="1495" height="826" alt="image" src="https://github.com/user-attachments/assets/b80fb0ff-143a-4513-bdb8-42b6d8ce30ae" />
+
 
 
 
