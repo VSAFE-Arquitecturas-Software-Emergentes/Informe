@@ -4253,10 +4253,10 @@ Estos flujos permitirán recopilar observaciones sobre el comportamiento de los 
 |---|---|
 | **Nombre** | Valeria Mendoza |
 | **Edad** | 20 años |
-| **Distrito** | [Completar distrito] |
+| **Distrito** | [Sam Borja] |
 | **Ocupación** | Estudiante de Administración |
-| **Duración** | [00:00 - MM:SS] |
-| **URL de entrevista** | [Enlace de Microsoft Stream] |
+| **Duración** | [00:00 - 111:20] |
+| **URL de entrevista** |  |
 | **Resumen del perfil** | Valeria Mendoza es una estudiante universitaria de 20 años que realiza desplazamientos frecuentes caminando y utilizando transporte público. Su principal preocupación está relacionada con la inseguridad en calles poco transitadas, especialmente cuando debe movilizarse después de sus clases. Prefiere recorridos conocidos e iluminados, aunque esto pueda representar un mayor tiempo de traslado. Su perfil resulta relevante para validar si la landing page comunica claramente los beneficios de VSafe y si la información visual sobre rutas, incidentes y niveles de riesgo permite tomar decisiones de manera sencilla. También es importante evaluar la confianza que le genera compartir su ubicación con la aplicación. |
 
 **Evidencia de entrevista:**
@@ -4270,10 +4270,10 @@ Estos flujos permitirán recopilar observaciones sobre el comportamiento de los 
 |---|---|
 | **Nombre** | Sebastián Rojas |
 | **Edad** | 23 años |
-| **Distrito** | [Completar distrito] |
+| **Distrito** | [La victoria] |
 | **Ocupación** | Estudiante de Arquitectura |
-| **Duración** | [00:00 - MM:SS] |
-| **URL de entrevista** | [Enlace de Microsoft Stream] |
+| **Duración** | [00:00 - 14:00] |
+| **URL de entrevista** ||
 | **Resumen del perfil** | Sebastián Rojas es un estudiante de Arquitectura de 23 años que combina sus actividades académicas con prácticas preprofesionales. Debido a esta rutina, necesita trasladarse entre diferentes distritos y adaptarse constantemente a nuevos recorridos. Generalmente busca rutas que le permitan llegar puntualmente a sus destinos, pero también considera importante evitar zonas desconocidas o con posibles riesgos. Su perfil permitirá analizar la facilidad de navegación de VSafe, la comprensión de sus funcionalidades y la utilidad de comparar rutas considerando tiempo, distancia e incidentes reportados. Asimismo, representa a usuarios que requieren información clara y rápida para planificar desplazamientos frecuentes. |
 
 **Evidencia de entrevista:**
@@ -4290,10 +4290,10 @@ Estos flujos permitirán recopilar observaciones sobre el comportamiento de los 
 |---|---|
 | **Nombre** | Andrea Castillo |
 | **Edad** | 29 años |
-| **Distrito** | [Completar distrito] |
+| **Distrito** | Lince |
 | **Ocupación** | Asistente administrativa |
-| **Duración** | [00:00 - MM:SS] |
-| **URL de entrevista** | [Enlace de Microsoft Stream] |
+| **Duración** | [00:00 - 07:00] |
+| **URL de entrevista** | |
 | **Resumen del perfil** | Andrea Castillo es una trabajadora administrativa de 29 años que realiza desplazamientos diarios entre su domicilio y su centro laboral. Debido a sus responsabilidades profesionales, necesita organizar sus tiempos de traslado y ocasionalmente movilizarse después del anochecer. Prefiere utilizar avenidas principales y zonas transitadas para reducir su exposición a situaciones de inseguridad. Su perfil permite evaluar la utilidad de VSafe para personas con rutinas laborales establecidas, así como la claridad de su landing page y la facilidad para identificar recorridos alternativos. También será relevante analizar la comprensión de los mensajes de seguridad y la accesibilidad de los elementos visuales de la aplicación. |
 
 **Evidencia de entrevista:**
@@ -4307,10 +4307,10 @@ Estos flujos permitirán recopilar observaciones sobre el comportamiento de los 
 |---|---|
 | **Nombre** | Luis Ramírez |
 | **Edad** | 35 años |
-| **Distrito** | [Completar distrito] |
+| **Distrito** | [Miraflores |
 | **Ocupación** | Repartidor de delivery |
-| **Duración** | [00:00 - MM:SS] |
-| **URL de entrevista** | [Enlace de Microsoft Stream] |
+| **Duración** | [00:00 - 12:00] |
+| **URL de entrevista** | [] |
 | **Resumen del perfil** | Luis Ramírez es un trabajador independiente de 35 años que realiza entregas en distintos distritos de Lima. Su actividad laboral requiere desplazamientos constantes, por lo que necesita identificar rutas eficientes y adaptarse a zonas que no siempre conoce. Debido a la naturaleza de su trabajo, considera importante equilibrar el tiempo de entrega con las condiciones de seguridad del recorrido. Su perfil resulta útil para validar las funcionalidades de comparación de rutas, identificación de incidentes y alertas de seguridad de VSafe. Además, permitirá evaluar si la información presentada por la aplicación puede comprenderse rápidamente y facilitar decisiones durante desplazamientos frecuentes. |
 
 **Evidencia de entrevista:**
@@ -4324,10 +4324,10 @@ Estos flujos permitirán recopilar observaciones sobre el comportamiento de los 
 |---|---|
 | **Nombre** | Mariana Torres |
 | **Edad** | 32 años |
-| **Distrito** | [Completar distrito] |
+| **Distrito** | Surquillo |
 | **Ocupación** | Enfermera |
-| **Duración** | [00:00 - MM:SS] |
-| **URL de entrevista** | [Enlace de Microsoft Stream] |
+| **Duración** | [00:00 - 10:00] |
+| **URL de entrevista** |  |
 | **Resumen del perfil** | Mariana Torres es una profesional de enfermería de 32 años que trabaja en turnos rotativos, incluyendo jornadas nocturnas. Debido a sus horarios variables, necesita trasladarse en momentos en los que existe menor circulación de personas y puede resultar más difícil identificar recorridos adecuados. Su principal necesidad es contar con información que le permita planificar sus desplazamientos con anticipación y reducir posibles riesgos. Su perfil permite evaluar la utilidad de VSafe para trabajadores con horarios irregulares, especialmente las funcionalidades de comparación de rutas y alertas de seguridad. También permitirá analizar la facilidad de uso, la claridad de la información y la confianza relacionada con el manejo de datos de ubicación. |
 
 **Evidencia de entrevista:**
