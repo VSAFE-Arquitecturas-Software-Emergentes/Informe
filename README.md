@@ -4110,6 +4110,11 @@ En esta sección se presentan las evidencias de documentación de los servicios 
 
 <img width="1495" height="826" alt="image" src="https://github.com/user-attachments/assets/b80fb0ff-143a-4513-bdb8-42b6d8ce30ae" />
 
+### 7.2.2.7. Software Deployment Evidence for Sprint Review
+
+En esta sección se presentan las evidencias relacionadas con el despliegue de los componentes de VSafe correspondientes al segundo Sprint. Las capturas de pantalla permiten visualizar el estado de los servicios y aplicaciones en sus respectivos entornos de ejecución, proporcionando un registro del proceso de implementación y de la disponibilidad de los componentes que conforman la solución tecnológica
+
+<img width="1331" height="839" alt="image" src="https://github.com/user-attachments/assets/dfc162d0-682d-45d8-bb2b-bf0afeb0b0e4" />
 
 
 
