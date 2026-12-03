@@ -4116,6 +4116,15 @@ En esta sección se presentan las evidencias relacionadas con el despliegue de l
 
 <img width="1331" height="839" alt="image" src="https://github.com/user-attachments/assets/dfc162d0-682d-45d8-bb2b-bf0afeb0b0e4" />
 
+### 7.2.2.8. Team Collaboration Insights during Sprint
+
+<img width="1001" height="504" alt="image" src="https://github.com/user-attachments/assets/ad75b5c3-dfde-4356-8129-9fd1700f8d0a" />
+
+<img width="1071" height="563" alt="image" src="https://github.com/user-attachments/assets/6caa24e2-c11b-4c5b-ad23-6c9d7b1f568a" />
+
+<img width="981" height="526" alt="image" src="https://github.com/user-attachments/assets/99420fef-fd98-42be-a67a-bf60a35529df" />
+
+<img width="1261" height="880" alt="image" src="https://github.com/user-attachments/assets/c477781e-4234-4048-90e1-3d63c25af0d0" />
 
 
 ##### Unit Tests
