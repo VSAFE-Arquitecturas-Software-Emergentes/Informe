@@ -4098,6 +4098,15 @@ Los commits de `main` consultados son los mismos que sustentaron la revisión de
 
 #### 7.2.2.4. Testing Suite Evidence for Sprint Review
 
+En esta sección se presentan las evidencias de ejecución correspondientes al segundo Sprint de VSafe, mediante capturas de pantalla que permiten visualizar el funcionamiento de las funcionalidades desarrolladas y la interacción entre los componentes de la solución. Estas evidencias permiten contrastar los avances obtenidos con los requerimientos establecidos y mostrar el estado del producto durante la revisión del Sprint.
+
+<img width="1905" height="903" alt="image" src="https://github.com/user-attachments/assets/32527651-6976-4bf5-89f6-1ceb7a76c767" />
+
+<img width="1905" height="903" alt="image" src="https://github.com/user-attachments/assets/2623dff8-8084-41c9-869f-67d0dedf9b0a" />
+
+
+
+
 ##### Unit Tests
 
 Se ejecutaron las suites de dominio y de dependencias entre capas el 1 de diciembre de 2026 con Node.js `24.11.1`. Las dependencias se instalaron con los `package-lock.json` de ambos repositorios. Los resultados y la salida de compilación se conservan en el [registro de ejecución de TF1](assets/Chapter-07/Sprint2_Test_Run.txt).
